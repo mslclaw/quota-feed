@@ -2,6 +2,14 @@
 
 个人 AI 订阅用量 feed。本机脚本定时从四家订阅取数，写成 `data/quota.json`；值有变化才提交并推送（避免空 commit）。
 
+**卡片读取地址（匿名，无需 token）：**
+
+```
+https://raw.githubusercontent.com/mslclaw/quota-feed/main/data/quota.json
+```
+
+（仓库目前为 public，卡片运行时 `host.requestJson` 不支持自定义请求头，只能匿名读。后续可换代理/私有方案时再改地址。）
+
 ## 数据来源
 
 | provider | 来源 |
