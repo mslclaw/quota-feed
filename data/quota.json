@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T14:35:18+08:00",
+  "generated_at": "2026-12-23T15:05:14+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,19 +10,19 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 1.56,
+          "used_percent": 1.68,
           "reset_at": "2026-12-23T17:11:16+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 1.86,
+          "used_percent": 1.89,
           "reset_at": "2026-12-28T00:00:00+08:00"
         },
         {
           "id": "monthly",
           "label": "月额度",
-          "used_percent": 77.32,
+          "used_percent": 77.33,
           "reset_at": "2027-01-05T23:59:59+08:00"
         }
       ]
@@ -35,13 +35,13 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 3.0,
+          "used_percent": 5.0,
           "reset_at": "2026-12-23T16:52:52+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 50.0,
+          "used_percent": 51.0,
           "reset_at": "2026-12-27T06:55:33+08:00"
         }
       ]
@@ -54,13 +54,13 @@
         {
           "id": "gemini-weekly",
           "label": "Gemini · 周",
-          "used_percent": 8.15,
+          "used_percent": 8.94,
           "reset_at": "2026-12-26T16:56:56+08:00"
         },
         {
           "id": "gemini-5h",
           "label": "Gemini · 5 小时",
-          "used_percent": 3.32,
+          "used_percent": 3.47,
           "reset_at": "2026-12-23T15:40:57+08:00"
         },
         {
@@ -85,19 +85,19 @@
         {
           "id": "5h",
           "label": "滚动 5 小时",
-          "used_percent": 5.0,
+          "used_percent": 9.0,
           "reset_at": "2026-12-23T19:10:45+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 94.0,
+          "used_percent": 96.0,
           "reset_at": "2026-12-28T08:00:00+08:00"
         },
         {
           "id": "monthly",
           "label": "月额度",
-          "used_percent": 84.0,
+          "used_percent": 85.0,
           "reset_at": "2027-01-17T00:12:30+08:00"
         }
       ]
