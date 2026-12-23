@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T19:05:14+08:00",
+  "generated_at": "2026-12-23T19:35:18+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,19 +10,19 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 0.86,
+          "used_percent": 5.36,
           "reset_at": "2026-12-23T22:14:03+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 2.68,
+          "used_percent": 3.96,
           "reset_at": "2026-12-28T00:00:00+08:00"
         },
         {
           "id": "monthly",
           "label": "月额度",
-          "used_percent": 77.6,
+          "used_percent": 78.05,
           "reset_at": "2027-01-05T23:59:59+08:00"
         }
       ]
@@ -35,13 +35,13 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 89.0,
+          "used_percent": 100.0,
           "reset_at": "2026-12-23T22:06:20+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 71.0,
+          "used_percent": 72.0,
           "reset_at": "2026-12-27T06:55:33+08:00"
         }
       ]
@@ -54,13 +54,13 @@
         {
           "id": "gemini-weekly",
           "label": "Gemini · 周",
-          "used_percent": 10.12,
+          "used_percent": 12.13,
           "reset_at": "2026-12-26T16:56:56+08:00"
         },
         {
           "id": "gemini-5h",
           "label": "Gemini · 5 小时",
-          "used_percent": 6.88,
+          "used_percent": 9.9,
           "reset_at": "2026-12-23T20:40:57+08:00"
         },
         {
@@ -85,8 +85,8 @@
         {
           "id": "5h",
           "label": "滚动 5 小时",
-          "used_percent": 18.0,
-          "reset_at": "2026-12-23T19:10:45+08:00"
+          "used_percent": 0.0,
+          "reset_at": "2026-12-24T00:35:18+08:00"
         },
         {
           "id": "weekly",
