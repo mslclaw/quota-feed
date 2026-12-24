@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T22:05:30+08:00",
+  "generated_at": "2026-12-24T22:35:36+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,8 +10,8 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 7.42,
-          "reset_at": "2026-12-24T22:05:24+08:00"
+          "used_percent": 0.0,
+          "reset_at": null
         },
         {
           "id": "weekly",
@@ -35,8 +35,8 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 27.0,
-          "reset_at": "2026-12-24T21:38:13+08:00"
+          "used_percent": 0.0,
+          "reset_at": "2026-12-25T03:35:06+08:00"
         },
         {
           "id": "weekly",
@@ -44,9 +44,7 @@
           "used_percent": 91.0,
           "reset_at": "2026-12-27T06:55:33+08:00"
         }
-      ],
-      "stale": true,
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
+      ]
     },
     {
       "id": "antigravity",
@@ -63,7 +61,7 @@
           "id": "gemini-5h",
           "label": "Gemini · 5 小时",
           "used_percent": 0.0,
-          "reset_at": "2026-12-25T02:35:23+08:00"
+          "reset_at": "2026-12-25T03:35:22+08:00"
         },
         {
           "id": "3p-weekly",
@@ -74,12 +72,10 @@
         {
           "id": "3p-5h",
           "label": "Claude & GPT · 5 小时",
-          "used_percent": 23.66,
-          "reset_at": "2026-12-24T22:09:05+08:00"
+          "used_percent": 0.0,
+          "reset_at": null
         }
-      ],
-      "stale": true,
-      "error": "RuntimeError: agy exit 1: Error: Eligibility check failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist\": EOF"
+      ]
     },
     {
       "id": "opencode",
@@ -90,7 +86,7 @@
           "id": "5h",
           "label": "滚动 5 小时",
           "used_percent": 0.0,
-          "reset_at": "2026-12-25T02:35:25+08:00"
+          "reset_at": "2026-12-25T03:35:36+08:00"
         },
         {
           "id": "weekly",
@@ -104,9 +100,7 @@
           "used_percent": 87.0,
           "reset_at": "2027-01-17T00:12:30+08:00"
         }
-      ],
-      "stale": true,
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
+      ]
     }
   ]
 }
