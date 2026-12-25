@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T19:05:14+08:00",
+  "generated_at": "2026-12-25T19:35:16+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,19 +10,19 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 13.13,
+          "used_percent": 14.71,
           "reset_at": "2026-12-25T22:13:45+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 24.29,
+          "used_percent": 24.75,
           "reset_at": "2026-12-28T00:00:00+08:00"
         },
         {
           "id": "monthly",
           "label": "月额度",
-          "used_percent": 85.17,
+          "used_percent": 85.33,
           "reset_at": "2027-01-05T23:59:59+08:00"
         }
       ]
@@ -36,7 +36,7 @@
           "id": "5h",
           "label": "5 小时",
           "used_percent": 0.0,
-          "reset_at": "2026-12-26T00:05:04+08:00"
+          "reset_at": "2026-12-26T00:35:05+08:00"
         },
         {
           "id": "weekly",
@@ -72,7 +72,7 @@
         {
           "id": "3p-5h",
           "label": "Claude & GPT · 5 小时",
-          "used_percent": 49.07,
+          "used_percent": 0.0,
           "reset_at": null
         }
       ]
@@ -86,7 +86,7 @@
           "id": "5h",
           "label": "滚动 5 小时",
           "used_percent": 0.0,
-          "reset_at": "2026-12-26T00:05:14+08:00"
+          "reset_at": "2026-12-26T00:35:16+08:00"
         },
         {
           "id": "weekly",
