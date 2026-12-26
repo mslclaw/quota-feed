@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T22:05:19+08:00",
+  "generated_at": "2026-12-26T22:35:28+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,19 +10,19 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 0.1,
+          "used_percent": 1.96,
           "reset_at": "2026-12-26T23:30:47+08:00"
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 47.13,
+          "used_percent": 47.66,
           "reset_at": "2026-12-28T00:00:00+08:00"
         },
         {
           "id": "monthly",
           "label": "月额度",
-          "used_percent": 93.16,
+          "used_percent": 93.35,
           "reset_at": "2027-01-05T23:59:59+08:00"
         }
       ]
@@ -44,7 +44,9 @@
           "used_percent": 11.0,
           "reset_at": "2027-01-02T09:06:00+08:00"
         }
-      ]
+      ],
+      "stale": true,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
     },
     {
       "id": "antigravity",
@@ -75,7 +77,9 @@
           "used_percent": 0.0,
           "reset_at": null
         }
-      ]
+      ],
+      "stale": true,
+      "error": "RuntimeError: agy exit 1: Error: Please sign in to view account usage. Launch the CLI without arguments to sign in."
     },
     {
       "id": "opencode",
@@ -100,7 +104,9 @@
           "used_percent": 87.0,
           "reset_at": "2027-01-17T00:12:30+08:00"
         }
-      ]
+      ],
+      "stale": true,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
     }
   ]
 }
