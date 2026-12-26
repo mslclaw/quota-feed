@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T14:35:20+08:00",
+  "generated_at": "2026-12-26T15:05:14+08:00",
   "providers": [
     {
       "id": "volc",
@@ -10,13 +10,13 @@
         {
           "id": "5h",
           "label": "5 小时",
-          "used_percent": 37.17,
-          "reset_at": "2026-12-26T14:50:58+08:00"
+          "used_percent": 0.0,
+          "reset_at": null
         },
         {
           "id": "weekly",
           "label": "周额度",
-          "used_percent": 47.08,
+          "used_percent": 47.1,
           "reset_at": "2026-12-28T00:00:00+08:00"
         },
         {
@@ -86,7 +86,7 @@
           "id": "5h",
           "label": "滚动 5 小时",
           "used_percent": 0.0,
-          "reset_at": "2026-12-26T19:35:20+08:00"
+          "reset_at": "2026-12-26T20:05:14+08:00"
         },
         {
           "id": "weekly",
