@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T15:05:14+08:00",
+  "generated_at": "2026-12-26T15:35:41+08:00",
   "providers": [
     {
       "id": "volc",
@@ -44,7 +44,9 @@
           "used_percent": 11.0,
           "reset_at": "2027-01-02T09:06:00+08:00"
         }
-      ]
+      ],
+      "stale": true,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
     },
     {
       "id": "antigravity",
@@ -75,7 +77,9 @@
           "used_percent": 0.0,
           "reset_at": null
         }
-      ]
+      ],
+      "stale": true,
+      "error": "RuntimeError: agy exit 1: Error: Eligibility check failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist\": EOF"
     },
     {
       "id": "opencode",
@@ -100,7 +104,9 @@
           "used_percent": 87.0,
           "reset_at": "2027-01-17T00:12:30+08:00"
         }
-      ]
+      ],
+      "stale": true,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>"
     }
   ]
 }
