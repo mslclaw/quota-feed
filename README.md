@@ -1,6 +1,6 @@
 # quota-feed
 
-个人 AI 订阅用量 feed。本机脚本定时从四家订阅取数，写成 `data/quota.json`；值有变化才提交并推送（避免空 commit）。
+个人 AI 订阅用量 feed。本机脚本定时从五家订阅取数，写成 `data/quota.json`；值有变化才提交并推送（避免空 commit）。
 
 **卡片读取地址（匿名，无需 token）：**
 
@@ -18,8 +18,17 @@ https://raw.githubusercontent.com/mslclaw/quota-feed/main/data/quota.json
 | `chatgpt` | `chatgpt.com/backend-api/wham/usage`，Bearer 取 `~/.codex/auth.json` |
 | `antigravity` | `agy usage --json`（剩余比例换算成已用百分比） |
 | `opencode` | `opencode.ai/zen/go/v1/usage`，token 由 opencode-console CLI 现取（或 `OPENCODE_API_KEY`） |
+| `bailian` | `bl usage token-plan --config token-plan --output json`（阿里云百炼 Token Plan，`per1MonthPercentage` 是比例，×100 得已用百分比；主账号 OAuth 会话） |
 
 所有时间统一为 `+08:00` 的 ISO 时间。JSON 里只有用量百分比和重置时间，没有 token、key 或金额。
+
+### 公开仓库的注意事项
+
+`data/quota.json` 是公开可读的，所以：
+
+- 只放用量百分比、重置时间、套餐名，不放账号、key、金额、原始响应。
+- 失败时的 `error` 文案先经 `sanitize_error()` 处理：家目录替换成 `~`，URL 与 token/key 片段抹掉，再截断到 160 字符。
+- `.env`、`*.log`、`.collector.lock` 都在 `.gitignore` 里，`cron.log` 不进仓库。
 
 ## 运行
 
@@ -29,7 +38,9 @@ python3 collector.py --no-push   # 只取数写文件
 python3 collector.py --force     # 即使没变化也写/推
 ```
 
-定时：crontab 每 30 分钟跑一次（`5,35 * * * *`），日志写到 `cron.log`。
+定时：crontab 每 10 分钟跑一次（`2-59/10 * * * *`），日志写到 `cron.log`。采集脚本自带文件锁（`.collector.lock`），上一轮没跑完时下一轮直接跳过，不会并发提交。
+
+注意：`raw.githubusercontent.com` 的 CDN 缓存约 5 分钟，所以卡片看到的数据最坏延迟约 15 分钟（采集间隔 10 分钟 + CDN 5 分钟）。
 
 ## data/quota.json 结构
 

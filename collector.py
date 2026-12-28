@@ -3,9 +3,11 @@
 
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import pwd
+import re
 import shutil
 import subprocess
 import sys
@@ -33,6 +35,8 @@ def to_local(value):
     if value is None:
         return None
     if isinstance(value, (int, float)):
+        if abs(value) >= 1e11:  # epoch milliseconds
+            value = value / 1000.0
         dt = datetime.datetime.fromtimestamp(value, datetime.timezone.utc)
     else:
         s = str(value).strip()
@@ -54,8 +58,8 @@ def find_bin(name, *candidates):
     raise FileNotFoundError(f"{name} not found")
 
 
-def run_json(cmd, timeout=90):
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+def run_json(cmd, timeout=90, env=None):
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
     if p.returncode != 0:
         err = (p.stderr or p.stdout or "").strip().replace("\n", " ")
         raise RuntimeError(f"{Path(cmd[0]).name} exit {p.returncode}: {err[:180]}")
@@ -197,11 +201,37 @@ def fetch_opencode():
     return {"id": "opencode", "name": "OpenCode Go", "plan": "Go", "windows": wins}
 
 
+def fetch_bailian():
+    binary = find_bin("bl", str(HOME / ".local/bin/bl"), str(HOME / ".npm-global/bin/bl"))
+    env = dict(
+        os.environ,
+        DO_NOT_TRACK="1",
+        NO_COLOR="1",
+        BAILIAN_CALLER_TYPE="agent",
+        BAILIAN_CALLER_NAME="hermes",
+        BAILIAN_SKILL_NAME="bailian-cli",
+    )
+    d = run_json(
+        [binary, "usage", "token-plan", "--config", "token-plan", "--output", "json", "--timeout", "25"],
+        timeout=75,
+        env=env,
+    )
+    used = d.get("per1MonthPercentage")
+    if used is None:
+        if d.get("hasQuotaData") is False:
+            raise RuntimeError("无配额窗口（订阅到期或未生效）")
+        raise RuntimeError("缺少 per1MonthPercentage")
+    # per1MonthPercentage 是比例（0.053 = 5.3%），换算成已用百分比；重置时间是毫秒时间戳
+    wins = [window("monthly", "本月 Credits", float(used) * 100, d.get("per1MonthResetTime"))]
+    return {"id": "bailian", "name": "阿里云百炼", "plan": "Token Plan", "windows": wins}
+
+
 PROVIDERS = [
     ("volc", fetch_volc),
     ("chatgpt", fetch_chatgpt),
     ("antigravity", fetch_antigravity),
     ("opencode", fetch_opencode),
+    ("bailian", fetch_bailian),
 ]
 
 
@@ -225,6 +255,14 @@ def meaningful(doc):
     )
 
 
+def sanitize_error(msg):
+    """Public repo: strip home paths, URLs and token-like fragments from error text."""
+    msg = str(msg).replace(str(HOME), "~")
+    msg = re.sub(r"https?://\S+", "<url>", msg)
+    msg = re.sub(r"(?i)(bearer|token|key|secret|password)[=: ]+\S+", r"\1=<redacted>", msg)
+    return msg[:160]
+
+
 def collect(prev):
     prev_by_id = {p.get("id"): p for p in (prev or {}).get("providers", [])}
     providers = []
@@ -232,7 +270,7 @@ def collect(prev):
         try:
             providers.append(fn())
         except Exception as e:  # one provider failing should not wipe the others
-            msg = f"{type(e).__name__}: {e}"[:220]
+            msg = sanitize_error(f"{type(e).__name__}: {e}")
             old = prev_by_id.get(pid)
             if old:
                 keep = dict(old)
@@ -268,6 +306,14 @@ def main():
     ap.add_argument("--no-push", action="store_true", help="collect and write, do not commit/push")
     ap.add_argument("--force", action="store_true", help="write/push even if nothing changed")
     args = ap.parse_args()
+
+    lock_path = ROOT / ".collector.lock"
+    lock_fh = open(lock_path, "w")
+    try:
+        fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"[{now().isoformat(timespec='seconds')}] another collector is running; skip")
+        return 0
 
     prev = load_prev()
     doc = collect(prev)
