@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T10:05:14+08:00",
+  "generated_at": "2026-12-28T10:35:13+08:00",
   "providers": [
     {
       "id": "volc",
@@ -54,13 +54,13 @@
         {
           "id": "gemini-weekly",
           "label": "Gemini · 周",
-          "used_percent": 41.12,
+          "used_percent": 43.16,
           "reset_at": "2027-01-02T16:56:56+08:00"
         },
         {
           "id": "gemini-5h",
           "label": "Gemini · 5 小时",
-          "used_percent": 4.22,
+          "used_percent": 12.37,
           "reset_at": "2026-12-28T15:00:59+08:00"
         },
         {
